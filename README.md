@@ -5,7 +5,7 @@
 
 ![AMJR Voz](docs/capa.jpg)
 
-Cole o seu roteiro, escolha a voz e gere um **MP3** pronto para Reels, aulas e vídeos, com a **legenda `.srt` sincronizada** para o CapCut. É a minha versão gratuita de ferramentas como o Speechify.
+Cole o seu roteiro, escolha a voz e gere um **MP3** pronto para Reels, aulas e vídeos, com a **legenda `.srt` sincronizada** para o CapCut.
 
 **Prof. Álvaro Machado Júnior** · Professor de Informática, Tecnologia Educacional e IA
 🌐 [prof.alvaromjunior.com/amjr-voz](https://prof.alvaromjunior.com/amjr-voz) (com vídeo do passo a passo)

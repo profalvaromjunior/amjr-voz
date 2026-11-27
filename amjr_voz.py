@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-AMJR Voz - gerador de narração com vozes neurais (estilo Speechify)
+AMJR Voz - gerador de narração com vozes neurais
 Prof. Álvaro Machado Júnior
 
 Cole o roteiro, escolha a voz, ajuste velocidade/tom e gere MP3 (+ legenda .srt).
