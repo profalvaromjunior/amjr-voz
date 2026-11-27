@@ -12,6 +12,12 @@ Cole o seu roteiro, escolha a voz e gere um **MP3** pronto para Reels, aulas e v
 
 ![Tela do AMJR Voz](docs/app.png)
 
+### 🎬 Vídeo do passo a passo
+
+[![Vídeo: como instalar e usar o AMJR Voz](docs/reel.jpg)](https://prof.alvaromjunior.com/videos/video13-amjr-voz.mp4)
+
+*Clique na imagem para ver o vídeo (1min15s). A narração foi feita com o próprio AMJR Voz.*
+
 ---
 
 ## ⬇️ Como baixar e usar
