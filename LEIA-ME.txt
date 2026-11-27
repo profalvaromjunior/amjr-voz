@@ -1,0 +1,27 @@
+AMJR Voz - gerador de narração com vozes neurais
+Prof. Álvaro Machado Júnior - prof.alvaromjunior.com/amjr-voz
+
+COMO USAR
+1. Extraia a pasta (botão direito > Extrair tudo), por exemplo em C:\AMJR.
+2. Dê dois cliques em "Abrir AMJR Voz.bat".
+   - Se o Python não estiver instalado, aperte S e ele instala pelo winget.
+     Depois feche a janela e abra o .bat de novo.
+   - Se preferir instalar pelo site python.org, marque "Add python.exe to PATH".
+   - Na primeira vez ele instala o motor de voz (edge-tts) e abre o programa.
+3. Cole o roteiro. Deixe uma linha em branco entre as cenas.
+4. Escolha a voz (Francisca e Antônio são as brasileiras mais naturais) e ajuste
+   velocidade, tom e volume.
+5. "Ouvir" toca uma prévia. "Salvar MP3" grava o áudio.
+
+OPÇÕES
+- "Uma faixa MP3 por cena": cria cena_01.mp3, cena_02.mp3... numa pasta,
+  ótimo para encaixar cada trecho no vídeo.
+- "Gerar legenda .srt": cria a legenda sincronizada para importar no CapCut.
+
+DICAS
+- Reels: velocidade entre +5% e +15% costuma soar mais dinâmico.
+- Escreva números por extenso quando quiser uma leitura específica ("três dicas").
+- Precisa de internet (as vozes neurais da Microsoft são usadas via edge-tts, de graça).
+- São mais de 300 vozes em vários idiomas (a lista completa carrega sozinha).
+
+Uso gratuito e educacional. Licença MIT, fornecido "como está", sem garantias.
