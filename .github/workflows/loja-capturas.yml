@@ -1,0 +1,44 @@
+name: Capturas de tela para a Microsoft Store
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/loja-capturas.yml"]
+
+jobs:
+  capturas:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolução 1920x1080
+        shell: pwsh
+        continue-on-error: true
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+
+      - name: Instalar a voz em português (Brasil)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Get-WindowsCapability -Online | Where-Object Name -like "Language.TextToSpeech~~~pt-BR*" | Add-WindowsCapability -Online
+          Get-WindowsCapability -Online | Where-Object Name -like "Language.TextToSpeech~~~pt-BR*"
+
+      - name: Dependências
+        run: pip install lameenc pillow winrt-runtime winrt-Windows.Media.SpeechSynthesis winrt-Windows.Storage.Streams winrt-Windows.Foundation winrt-Windows.Foundation.Collections
+
+      - name: Abrir o app e capturar a tela
+        shell: pwsh
+        run: |
+          python -c "from winrt.windows.media.speechsynthesis import SpeechSynthesizer as S; print([v.display_name+' '+v.language for v in S.all_voices])"
+          $p = Start-Process python -ArgumentList "loja/amjr_voz_loja.py" -PassThru
+          Start-Sleep -Seconds 12
+          python -c "from PIL import ImageGrab; im=ImageGrab.grab(all_screens=True); print(im.size); im.save('captura-1.png')"
+          Stop-Process -Id $p.Id -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: captura-*.png
