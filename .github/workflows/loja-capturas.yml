@@ -5,6 +5,9 @@ on:
   push:
     paths: [".github/workflows/loja-capturas.yml"]
 
+permissions:
+  contents: write
+
 jobs:
   capturas:
     runs-on: windows-latest
@@ -42,3 +45,15 @@ jobs:
         with:
           name: capturas
           path: captura-*.png
+
+      - name: Guardar as capturas no repositório (loja/capturas)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force loja/capturas | Out-Null
+          Copy-Item captura-*.png loja/capturas/ -Force
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add loja/capturas
+          git commit -m "Capturas de tela da Microsoft Store (AMJR Voz)" ; if ($LASTEXITCODE -ne 0) { exit 0 }
+          git pull --rebase origin main
+          git push origin HEAD:main
