@@ -203,13 +203,24 @@ def principal():
                 self.iconbitmap(os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "app.ico"))
             except Exception:
                 pass
+            self.vozes = listar_vozes()
+            self._estilo()
+            self._montar()
+            # A janela não muda de tamanho quando um texto muda (evita sair do maximizado)
+            self.pack_propagate(False)
+            self.after(60, self._maximizar)
+
+        def _maximizar(self):
             try:
                 self.state("zoomed")
             except tk.TclError:
                 pass
-            self.vozes = listar_vozes()
-            self._estilo()
-            self._montar()
+
+        def _status(self, texto):
+            maximizada = self.state() == "zoomed"
+            self.lbl_status.configure(text=texto)
+            if maximizada:
+                self.after(0, lambda: self.state() != "zoomed" and self._maximizar())
 
         def _estilo(self):
             s = ttk.Style(self)
@@ -352,7 +363,7 @@ def principal():
             self.b_salvar.configure(state=estado)
             (self.prog.start(12) if sim else self.prog.stop())
             if msg:
-                self.lbl_status.configure(text=msg)
+                self._status(msg)
 
         def _rodar(self, trabalho, fim):
             def alvo():
@@ -378,14 +389,14 @@ def principal():
 
             def trabalho():
                 wav = self._gerar(cenas).wav()
-                self.after(0, lambda: self.lbl_status.configure(text="Tocando a prévia... (■ Parar para interromper)"))
+                self.after(0, lambda: self._status("Tocando a prévia... (■ Parar para interromper)"))
                 self.after(0, lambda: self._ocupado(False))
                 winsound.PlaySound(wav, winsound.SND_MEMORY)
-            self._rodar(trabalho, lambda _: self.lbl_status.configure(text="Pronto."))
+            self._rodar(trabalho, lambda _: self._status("Pronto."))
 
         def parar(self):
-            winsound.PlaySound(None, 0)
-            self.lbl_status.configure(text="Prévia interrompida.")
+            winsound.PlaySound(None, winsound.SND_PURGE)
+            self._status("Prévia interrompida.")
 
         def salvar(self):
             cenas = dividir_cenas(self.txt.get("1.0", "end"))
@@ -408,7 +419,7 @@ def principal():
                                 f.write(a.srt())
                     return pasta
                 self._ocupado(True, "Gerando cenas...")
-                self._rodar(trabalho, lambda d: (self.lbl_status.configure(text=f"{len(cenas)} cenas salvas em {d}"),
+                self._rodar(trabalho, lambda d: (self._status(f"{len(cenas)} cenas salvas em {d}"),
                                                   os.startfile(d)))
             else:
                 arq = filedialog.asksaveasfilename(title="Escolha onde salvar o MP3", defaultextension=".mp3",
@@ -425,7 +436,7 @@ def principal():
                             f.write(a.srt())
                     return arq
                 self._ocupado(True, "Gerando MP3...")
-                self._rodar(trabalho, lambda a: (self.lbl_status.configure(text=f"Salvo: {a}"),
+                self._rodar(trabalho, lambda a: (self._status(f"Salvo: {a}"),
                                                   os.startfile(os.path.dirname(a))))
 
     App().mainloop()
